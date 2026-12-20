@@ -1,0 +1,217 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx,booktabs,tabularx,array,float,enumitem,longtable,listings,xcolor}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\evidence}[2]{\begin{figure}[H]\centering\IfFileExists{#1}{\includegraphics[width=.9\textwidth,height=3.4in,keepaspectratio]{#1}}{\fbox{\parbox[c][.65in][c]{.85\textwidth}{\centering Upload \texttt{\detokenize{#1}}}}}\caption{#2}\end{figure}}
+\newcommand{\boardphoto}[1]{\IfFileExists{#1}{\includegraphics[width=.95\linewidth,height=1.7in,keepaspectratio]{#1}}{\fbox{\parbox[c][.7in][c]{.85\linewidth}{\centering Upload \texttt{\detokenize{#1}}}}}}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false,frame=single,numbers=left,numberstyle=\tiny}
+\title{Current Affairs\\Engineering Design Report}
+\author{Edward Miao}
+\date{December 16, 2026}
+\begin{document}
+\maketitle
+% Submit only the compiled PDF: Current_Affairs_Lastname.pdf.
+% Working files and images are retained locally/Overleaf, not submitted separately.
+\section{Introduction}
+The purpose of the Resistance PCB is to test to how different resistance affect how much light is emitted by an LED light. The purpose of the Traffic Light PCB is to use programming to create a pattern of the LED lights turning on and off in a sequence, turning one LED light on while another goes off. The subtractive PCB fabrication uses copper and photolithography to cut out copper, leaving behind traces that correspond to circuit patterns. The hardware and software integration is to create patterns for the circuit in the software, and milling them out using the hardware to get a physical copy of the circuit board.
+\section{Problem Statement and Success Criteria}
+The challenge is to mill boards from copper that are created using software. These include the circuits and their patterns, including the specified spots for where certain items should be soldered into the drilling holes. The Resistance PCB is to observe and record how different resistors with different resistance affect how much light is emitted by the same LED lights. The Traffic Lights PCB is to observe and record the sequence at which LED lights switch on and off using computer programming.
+\begin{enumerate}[leftmargin=*]
+\item Criterion: Brightness. Method of verification: Using a multimeter to measure the resistance of a resistor to be able to observe what resistance makes an LED brighter or dimmer.
+\item Criterion: Timing of each Traffic Light LED. Method of verification: Using a timer to record how many milliseconds/seconds each LED lasts.
+\item Criterion: Supply. Method of verification: Using a multimeter to measure the supply of the current.
+\item Criterion: Current. Method of verification: Milliamps, or amps, in the current can be measured by the multimeter.
+\end{enumerate}
+\section{Materials and Software}
+\begin{tabularx}{\textwidth}{@{}p{.24\textwidth}Y Y@{}}\toprule
+Item & Actual version/model/value & Purpose\\\midrule
+Makera software / Carvera & The current version of Makera is v0.1.4.0, while the current version of Carvera is v0.9.14. & The purpose of Makera is to produce the design of the circuit boards of the Resistance and Traffic Lights PCBs to ready them to be uploaded to Carvera. Carvera uses this design of the circuit boards to mill them out on a copper board.\\
+PCB stock and tools & PCB stock and tools include the circuit board, which is made out of copper. The PCB stock/software includes Makera, Carvera, and KiCad. & The PCB stock and tools are needed to produce the physical designs of the Resistance and the Traffic Lights.\\
+KiCad & The version of the current KiCad is 10.0. & KiCad produces the design needed to create the circuit board for the Traffic Lights PCB.\\
+Arduino / IDE & The current version of Arduino IDE is 2.3.11. & Arduino uses programming, or software, to create the sequence at which the LED lights, or the hardware, light up.\\
+V1 components & Resistor values: 100, 220, 470, 680, 1000, 2000, 5000, 10000 ohms. LED type: Blue - 20mA, 3.0-3.2v, 3000-4000mcd. & The V1 components are the specific items that are soldered onto the circuit board for the Resistance PCB.\\
+V2 components & Resistor value: 680 ohms. LED type: Red - 20mA 2.0-2.2v, 2000-3000mcd. Yellow - 20mA, 2.0-2.2v, 3000-4000mcd. Green - 20mA, 3.0-3.2v, 15000-20000mcd. & The V2 components are the specific objects that are soldered onto the circuit board for the Traffic Light PCB.\\
+Supply / multimeter & The supply stays the same throughout the circuit. The multimeter measures different values of different parameters or constants. & The supply is where the current and voltage values comes from. The multimeter measures different values, like amps and resistor value.\\\bottomrule
+\end{tabularx}
+\section{V1: Resistance PCB Fabrication}
+When the ResistanceBoard.mkc is opened, the toolpath shown is a 2D Pocket, a 2D Drilling, and a 2D Contour. The stock is at PCB material. The length, or x, is 150 mm, the width, or y, is 100 mm, and the height, or z, is 1.5 mm. The milling happens when the circuit boards are export to Carvera, which prepares the circuit boards, using the toolpath, to be milled onto a copper board. The inspection is required to ensure the machine's parts are charged, and do not affect other parts of the machine, or finished products, already milled. Soldering happens after the circuit board is milled out. Resistors and LED lights, including the header, are soldered using a soldering iron and solder onto the circuit board, in their designated spots. Safety checks are required to ensure the safety of everyone involved, during processes like milling and soldering. The origin is at the bottom-left corner at (0, 0). Tools include the Carvera milling machine for milling, and soldering iron, solder, LED lights, the milled circuit board, resistors, and the header are needed for the soldering. The multimeter helps in examining the correct resistors to use, and the polarity of the LED's. The teacher-approved setup uses the origin of (0, 0), single-sided copper, and safety checks are included to ensure everyone's safety.
+\evidence{resistance_setup.png}{Makera toolpath/setup, actual settings, and placement.}
+\section{Resistance Experiment: Prediction and Constants}
+The prediction made before testing is that higher resistance means that the brightness of the LED light is lower. The eight actual resistor values are 100, 220, 470, 680, 1000, 2000, 5000, and 10000 ohms. They were determined when the multimeter is used to measure their values by putting one end on each side of the resistor, and positive and negative values do not matter. The branch-to-trial mapping is each resistor being connected to each LED light. It connects the circuits, and the brightness of the LED light is controlled by how much the resistance of the resistor is. The LED used is blue-colored, and the type is 20mA, 3.0-3.2v, 3000-4000mcd. The circuit arrangement includes the resistors being on the circuit in a row across the length of the board, in order of resistance. The LED lights sit above each resistor, in a pattern between up and down. The supply at the bottom stays the same throughout the circuit, at 5, to be able to give precise measurements without other factors affecting the circuit and the LED lights' brightness. The viewing conditions include using a lighting that stays the same throughout the testing. The meter method is using the multimeter to measure the positive and negative ends of the LED lights, and the resistance, in ohms, of each resistor. The relative brightness dropped from 8 to 1 as resistance became higher. Failed LED's on the board include the ones connected to the 10000-ohm resistor, 5000-ohm resistor, and 100-ohm resistor. Each current was calculated from the measured resistor voltage, which is the acorss voltage divided by the resistor value.
+\section{Resistance Results and CER}
+\begin{table}[H]\centering\small
+\begin{tabularx}{\textwidth}{@{}l Y Y Y Y Y@{}}\toprule
+Trial & Resistor ($\Omega$) & Supply (V) & Across resistor (V) & Current (mA) & Brightness /8; notes\\\midrule
+R-T1 & 100 & 5 & 2.051 & 0.02051 & 8\\
+R-T2 & 220 & 5 & 2.243 & 0.0102 & 7\\
+R-T3 & 470 & 5 & 2.281 & 0.00485 & 6\\
+R-T4 & 680 & 5 & 2.312 & 0.0034 & 5\\
+R-T5 & 1000 & 5 & 2.339 & 0.002339 & 4\\
+R-T6 & 2000 & 5 & 2.378 & 0.001889 & 3\\
+R-T7 & 5000 & 5 & 2.413 & 0.0004826 & 2\\
+R-T8 & 10000 & 5 & 2.444 & 0.0002444 & 1\\\bottomrule
+\end{tabularx}\caption{Resistor value, supply (V), across resistor (V), current in milliamps, and brightness, out of 8, of the Resistance PCB.}\end{table}
+The best balanced resistor is the one with a resistance of 680 ohms. Its current is around 0.0034 milliamps, and its brightness is near the middle, at 4. The current (I), in milliamps, is the voltage across the resistor divided by the resistor value, in ohms. The supply is the voltage across the resistor plus the voltage of the LED light, which should stay the same throughout, at 5. The current, in milliamps, are rounded, as some of the decimal values do not terminate. There are also failures that inhibited the LED to light up, which are the lights connected with the 10000-ohm resistor, 5000-ohm resistor, and 100-ohm resistor.
+\evidence{resistance_test.jpg}{V1 test setup with branch/trial identity and a readable meter measurement.}
+\section{V2: KiCad Design and Fabrication}
+The schematic design is to design the circuit and the specific items that are connected to the current, like the resistors and the LED lights. The resistor choices for the Resistance PCB goes from lowest resistance on one side to highest resistance on the other side, which affects the LED brightness. The LED lights are soldered so the negative end, or the shorter end, goes into each square hole, while the positive end, or the longer end, goes into each circular hole. The resistors are put so they are connected to each LED light per resistor, and also to the rest of the circuit, which connects to the supply. Milling uses .nc files imported into Carvera, which uses copper to physically mill out the circuit board. The soldering uses iron to connect the resistors, LED lights, and header to their designated spots and ends. Inspection includes searching for any solder bridges, disconnected copper circuit/voltage, and using the multimeter beforehand and afterhand to ensure the correct resistors are soldered into their correct spots. The header is found near the bottom of the circuit, which connects the different parts of the current. There are no headers, like mounting holes, milled onto the circuit board. The single-sided F.Cu routing is the current route on the PCB board. It is one layer of copper in front of the board that shows how the circuit moves. The closed Edge.Cuts outline allows to mill out the circuit board with its necessary components milled within the boundaries of the edges. The trace widths/clearances are the space and widths between the traces, or wiring, of the circuit.
+\evidence{traffic_schematic.png}{Original schematic with values, nets, and header connections.}
+\evidence{traffic_layout.png}{Original routed layout, outline, dimensions, and relevant settings.}
+\evidence{traffic_checks.png}{The results of the DRC for the Traffic Lights PCB.}
+\evidence{traffic_exports.png}{Export settings, including drill filenames, outline, and copper of the Traffic Lights PCB.}
+\evidence{traffic_setup.png}{Makera toolpaths, stock, tools/settings, origin, and alignment.}
+\section{Arduino Control and Timing Experiment}
+\begin{tabularx}{\textwidth}{@{}l Y Y@{}}\toprule
+Arduino pin & LED color (actual mapping) & Resistor value ($\Omega$)\\\midrule
+11 & Red & 470\\
+12 & Yellow & 470\\
+13 & Green & 470\\
+GND & Common ground & Not applicable\\\bottomrule
+\end{tabularx}
+The output configuration is each LED light lighting up while the others stay off. The time control allows one LED at a time to light at a time for a specific amount of time. The prediction is the LED lights will light up, one by one, for an equal amount of time each, at a red-green-yellow sequence. The constants include the supply, time control, resistor value, LED colors, and lighting. The timing method is using a timer to time each LED, or using the programming/code to check the time that each LED stays on. The trials should have the same delay. The predicted cycle for one round of red-green-yellow is 1.5 seconds, so the delay between each color should be 0.5 of a second.
+\begin{table}[H]\centering\small
+\begin{tabularx}{\textwidth}{@{}l Y Y Y Y Y@{}}\toprule
+Trial & Delay per state (ms) & Predicted cycle (s) & Time for 3 cycles (s) & Observed mean cycle (s) & Sequence / notes\\\midrule
+T-T1 & 500 & 1.5 & 4.5 sec & 1.5 sec & 500 milliseconds is equal to 0.5 second. The sequence starts at a red and ends at the next red. There is no deviation between the expected time and observed time.\\
+T-T2 & 1000 & 3.0 & 9.0 sec & 3 sec & 1000 milliseconds is equal to 1 second. The sequence starts at a red and ends at the next red. There is no deviation between the expected time and observed time.\\
+T-T3 & 1500 & 4.5 & 13.5 sec & 4.5 sec & 1500 milliseconds is equal to 1.5 seconds. The sequence starts at a red and ends at the next red. There is no deviation between the expected time and observed time.\\\bottomrule
+\end{tabularx}\caption{Observed timing of Traffic Lights LED's.}\end{table}
+The clearest tested classroom timing is the 3 second-cycle. The observed and predicted units are the same, while uncertainties include non-exact timing of each cycle.
+\evidence{traffic_code.png}{Final code/pin mapping and successful compile result.}
+\evidence{traffic_red.jpg}{V2 operating with red active.}
+\evidence{traffic_green.jpg}{V2 operating with green active.}
+\evidence{traffic_yellow.jpg}{V2 operating with yellow active.}
+% A three-panel collage may replace the three operating-state figures if clearly labeled.
+\section{Board Photographs: Before and After Soldering}
+\begin{table}[H]\centering\small
+\begin{tabularx}{\textwidth}{@{}p{.12\textwidth}Y Y@{}}\toprule
+Board & Immediately after milling & After soldering / final assembly\\\midrule
+V1 & \boardphoto{resistance_milled.jpg} & \boardphoto{resistance_soldered.jpg}\\
+V2 & \boardphoto{traffic_milled.jpg} & \boardphoto{traffic_soldered.jpg}\\\bottomrule
+\end{tabularx}\caption{Resistance PCB milled (top-left), Resistance PCB soldered (top-right), Traffic Lights PCB milled (bottom-left), and Traffic Lights PCB soldered (bottom-right)}\end{table}
+\section{V1--V2 Comparison and Troubleshooting}
+\begin{tabularx}{\textwidth}{@{}p{.16\textwidth}Y Y Y@{}}\toprule
+Stage & Purpose & Changed parameter & Actual outcome / limitation\\\midrule
+V1: Resistance & The purpose of the Resistance PCB is to test how different resistance values affect the brightness of the LED light. & Resistor value & The resistance of 100 ohms had a current of 0.02051 milliamps and a brightness of 8/8, the resistance of 220 ohms had a current of 0.0102 milliamps and a brightness of 7/8, and the resistance of 470 ohms had a current of 0.00485 milliamps and a brightness of 6/8.\\
+V2: Traffic Light & The purpose of the Traffic Light PCB is to use code to create a sequence of the lighting up of a red LED, a green LED, and a yellow LED, with the same time delay. & Delay per state & The trial with a delay of 500 milliseconds had a time of 1.5 seconds per cycle, the trial with a delay of 1000 milliseconds had a time of 3 seconds per cycle, and the trial with a delay of 1500 milliseconds had a cycle of 4.5 seconds per cycle.\\\bottomrule
+\end{tabularx}
+The Traffic Lights PCB included a few failed tests that led to one final, successful trial. Observed defects included a drilling width that had been put as too deep. The next versions dealt with the trace width of the circuit board. It included traces that had been too thin, which disallowed soldering of the resistors, due to the loss of copper for the solder to stick onto. Further versions of the Traffic Light PCB found short circuits, due to the proximity and width of the traces that disallowed them from being milled without being merged together. Repairs of the short circuits included using the toolpath to change the 2D Pocket and  decreasing the width of the traces that still allowed enough copper to be on the circuit board. This allowed the traces to have a good width that contains an enough amount of copper for the solder to stick onto, while not creating short circuits by connecting certain traces together.
+\section{Final Inspection Against Success Criteria}
+\begin{tabularx}{\textwidth}{@{}Y Y Y@{}}\toprule
+Criterion & Actual observation/measurement & Met, partly met, or not met; limitation\\\midrule
+Trace isolation & In previous tests, traces were connected with each other. In later tests of the Traffic Lights PCB, they were fixed, and all of the traces were isolated from each other. & Met \\
+Continuity & All of the traces were connected at the right places, except for the parts where resistors were used to connect the circuit and current. & Met \\
+Solder joints & Previous tests of the Traffic Lights PCB had solder joints where there wasn't enough copper for the solder to stick to. Later tests were observed to have solder joints that held enough copper traces that allowed the solder to stick to. & Met \\
+LED polarity & The LED's were observed before being soldered. The shorter, or negative end, went through the square holes, while the longer, or positive end, went through the circular holes. & Met \\
+Sequence & The sequence was observed to repeat the cycle of red LED, green LED, and yellow LED, light up one at a time with the same delay for each LED. & Met \\
+Measured timing & The measured time was observed to be the same throughout the test's cycle, unless the code was changed so the delay of each LED light was either shorter or longer. & Met \\\bottomrule
+\end{tabularx}
+\section{Technical Process Notes}
+\begin{enumerate}[leftmargin=*]
+\item The 2D Drilling is used to create the holes through which the resistors, LED lights, and headers will be soldered. The observed result is the milled circuit board includes holes that are designated for the items that are required to be soldered through. Figures 1 and 7.
+\item The KiCad trace tool is used to draw the traces of the circuit and current. The observed result is lines of copper that show the path of the circuit on the milled circuit board. Figures 4, 5, and 6.
+\item The Arduino output section at the bottom of the screen shows what happens when the code is verified and run. It shows if the code is successful, or if an error occurs. The observed result was success for the 1000 millisecond-delay test for the Traffic Light PCB, while some errors have occurred for the 500 millisecond-delay and 1500 millisecond-delay test. Figure 8.
+\end{enumerate}
+\section{Conclusion}
+The Resistance PCB has a good overall success. Though it has a few LED lights that did not work, the other lights' brightness changed based on the resistance amount, in ohms, and current, in milliamps. For example, the resistance of 100 ohms had a current of 0.02051 milliamps, the resistance of 220 ohms had a current of 0.0102 milliamps, and the resistance of 470 ohms had a current of 0.00485 milliamps. The Traffic Light PCB has an excellent overall success, despite the remilling of the circuit board due to issues like short circuits from connected traces and soldering problems. Values of the times of the cycles were able to be recorded, like the cycle for a cycle with a delay of 1000 milliseconds.
+\section{Next-Sprint Plan}
+\begin{enumerate}[leftmargin=*]
+\item The trace value on the circuit board can be changed to test how it affects the movement of the current and the circuit. The measurable test of improvement is using the multimeter to test if the traces allow the circuit to move smoothly throughout the board.
+\item The resistance value, in ohms, can be changed to test how much it changes the brightness of the LED light. The measurable test is using a constant light source to see how different resistance affects the brightness, and using the multimeter to test different resistors to see which one brightens or dims the LED light.
+\end{enumerate}
+\section{Reflection}
+The circuit behavior of the Resistance PCB is the current and across resistor values change depending on the resistance value, in ohms. As resistance goes higher, across resistor rises, while the current decreases, and the brightness of the LED drops as well. The circuit behavior of the Traffic Lights PCB is the circuit travels through the specified resistor depending on the code that creates the sequence of which the LED lights turn on and off. Fabrication includes multiple failed tests of the milled Traffic Lights PCB circuit board. Errors included the isolation and soldering issues of the traces and an error in the depth width during the milling. Embedded programming included several failures of incorrect ports used to connect the circuit board with the Arduino IDE code. A surprise was that greater trace widths can lead to short circuits on the circuit board, even if they were not shown to be found on the software. A trade-off included the increase of the trace width by enough for the solder to be able to stick onto the board. Learning from actual results include the changing of the values of the trace widths to observe which values fit the needs that traces should be isolated, but also enough should be present for the solder to stick to. Learning also includes the use of different resistance to test how how light the LED's emit, and how to calculate the across resistor, resistance, and the current of the circuit board.
+\section{Complete Final Arduino Code}
+The final selected delay is 1000 milliseconds, which allows the specific LED to light up for enough time for the user to see, while not staying lightened for too much of a time, before the next LED lights up.
+\begin{lstlisting}[language=C++]
+C++
+// Pin definitions matching the XIAO RP2040 silkscreen labels
+const int RED_PIN = D7;
+const int YELLOW_PIN = D8;
+const int GREEN_PIN = D9;
+
+// Timing duration in milliseconds (1 second each)
+const unsigned long LIGHT_TIME = 1000;
+
+void setup() {
+  // Initialize all traffic light pins as outputs
+  pinMode(RED_PIN, OUTPUT);
+  pinMode(YELLOW_PIN, OUTPUT);
+  pinMode(GREEN_PIN, OUTPUT);
+
+  // Start with all LEDs turned off
+  digitalWrite(RED_PIN, LOW);
+  digitalWrite(YELLOW_PIN, LOW);
+  digitalWrite(GREEN_PIN, LOW);
+}
+
+void loop() {
+  // 1. GREEN LIGHT (1000 ms)
+  digitalWrite(RED_PIN, LOW);
+  digitalWrite(YELLOW_PIN, LOW);
+  digitalWrite(GREEN_PIN, HIGH);
+  delay(LIGHT_TIME);
+
+  // 2. YELLOW LIGHT (1000 ms)
+  digitalWrite(GREEN_PIN, LOW);
+  digitalWrite(YELLOW_PIN, HIGH);
+  delay(LIGHT_TIME);
+
+  // 3. RED LIGHT (1000 ms)
+  digitalWrite(YELLOW_PIN, LOW);
+  digitalWrite(RED_PIN, HIGH);
+  delay(LIGHT_TIME);
+}
+\end{lstlisting}
+\section{Sources and Working-File Record}
+
+KiCad PCB Editor manual, \url{https://docs.kicad.org/9.0/en/pcbnew/pcbnew.html}.
+
+Arduino Ide, https://www.arduino.cc/.
+\\
+GitHub, https://github.com/MakeraInc/MakeraCAM/releases/tag/Studiov0.1.4.0.
+\\
+Flint AI, https://app.flintk12.com/activities/current-affairs-4c4170/sessions/4a5ec162-9e54-4319-bd80-fbd45ec139a2.
+\\
+Geeks for Geeks, https://www.geeksforgeeks.org/software-testing/branch-software-testing/.
+\\
+Geeks for Geeks, https://www.geeksforgeeks.org/software-testing/branch-software-testing/.
+\\
+PCB Gogo, https://www.pcbgogo.com/Blog/PCBTraceEverythingYouNeedToKnow.html.
+\\
+Circuitbread, https://www.circuitbread.com/tutorials/what-are-branches-nodes-and-loops-with-series-and-parallel-components.
+\\
+Github, https://github.com/MakeraInc/CarveraController/releases.
+\\
+Physics Fundamentals, https://physicsfundamentals.org/blog/ohms-law-explainedgooglevignette.
+\\
+Wikipedia, https://en.wikipedia.org/wiki/LEDcircuit.
+\\
+Wikipedia, https://en.wikipedia.org/wiki/Pinheader.
+\\
+Wikipedia, https://en.wikipedia.org/wiki/Footprint(electronics).
+\\
+Electronics Stack Exchange, https://electronics.stackexchange.com/questions/718187/what-are-top-and-bottom-copper-types-in-kicad-used-for.
+\\
+Gemini, https://gemini.google.com/app/9138910a84e51b02?pli=1.
+\\
+Gemini, https://gemini.google.com/app/3fb2a72bdfba7065.
+
+MiaoPCBBoard.mkc.
+\\
+MiaoKiCad-FCu.gbr.
+\\
+MiaoKiCad-EdgeCuts.gbr.
+\\
+MiaoKiCad-PTH.drl.
+\\
+9ResistanceBoard.mkc.
+\\
+MiaoTrafficLights.mkc.
+\\
+Arduino IDE, sketchjun3a.
+\end{document}
