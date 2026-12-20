@@ -1,1 +1,1 @@
-Arduino code for Traffic Lights PCB sequence
+Arduino code for Traffic Lights PCB sequences
