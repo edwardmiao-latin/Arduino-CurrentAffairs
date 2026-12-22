@@ -1,4 +1,6 @@
-Arduino code for Traffic Lights PCB sequences
+# Engineering Projects
+
+## Arduino code for Traffic Lights PCB sequences
 Reflection:
 ### Reflection: GitHub Permission Denied (403 Error)
 
@@ -15,3 +17,5 @@ When I tried to push my `Arduino-CurrentAffairs` project to GitHub, I received a
 **How I fixed it / Next steps:**
 
 To prevent this error in the future, I need to make sure my remote URL is switched to SSH using `git remote set-url origin git@github.com:edwardmiao-latin/Arduino-CurrentAffairs.git`, confirm that my SSH key is added to the correct GitHub account with `ssh -T git@github.com`, and always verify my remote URL before troubleshooting push errors.
+
+## Plane & Simple
