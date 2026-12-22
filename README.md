@@ -1,7 +1,7 @@
 # Engineering Projects
 
 ## Arduino code for Traffic Lights PCB sequences
-Reflection:
+
 ### Reflection: GitHub Permission Denied (403 Error)
 
 **What happened:**
